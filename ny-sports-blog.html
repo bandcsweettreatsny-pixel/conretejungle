@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Concrete Jungle — NY Sports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1f1f1f;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.18);
+    --text: #f0ede6;
+    --text-muted: #888;
+    --text-faint: #555;
+    --accent: #e8c840;
+    --red: #e8402a;
+    --blue: #1a5fb4;
+    --orange: #f07020;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    border-bottom: 1px solid var(--border-strong);
+    padding: 0 2rem;
+  }
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0 0.5rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+  .masthead-title {
+    text-align: center;
+    padding: 0.75rem 0;
+  }
+  .masthead-title h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 104px);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    color: var(--text);
+  }
+  .masthead-title .tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .masthead-accent {
+    height: 4px;
+    background: linear-gradient(90deg,
+      #003087 0%, #003087 12.5%,
+      #ff5910 12.5%, #ff5910 25%,
+      #0f4d92 25%, #0f4d92 37.5%,
+      #203731 37.5%, #203731 50%,
+      #003087 50%, #003087 62.5%,
+      #c8102e 62.5%, #c8102e 75%,
+      #0038a8 75%, #0038a8 87.5%,
+      #ce1126 87.5%, #ce1126 100%
+    );
+    margin-top: -1px;
+  }
+
+  /* ── SCORES TICKER ── */
+  .ticker-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 0.55rem 0;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 3rem;
+    animation: scroll 40s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .ticker-inner:hover { animation-play-state: paused; }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .ticker-item .team-a { color: var(--text); font-weight: 500; }
+  .ticker-item .score { color: var(--accent); font-weight: 500; }
+  .ticker-item .status { color: var(--text-faint); font-size: 10px; }
+  .ticker-item .sep { color: var(--text-faint); }
+
+  /* ── NAV ── */
+  nav {
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav ul {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    width: max-content;
+  }
+  nav a {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav a:hover { color: var(--text); border-bottom-color: var(--accent); }
+  nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 0 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+  .section-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .section-header .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid;
+    border-radius: 2px;
+  }
+  .pill-live { border-color: var(--red); color: var(--red); }
+  .pill-featured { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SCORES GRID ── */
+  .scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+  .score-card {
+    background: var(--surface);
+    padding: 1.25rem;
+    transition: background 0.15s;
+    cursor: default;
+  }
+  .score-card:hover { background: var(--surface2); }
+  .score-card .sport-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 0.75rem;
+  }
+  .score-card .matchup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .score-card .team-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .score-card .team-name {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .score-card .team-name.ny { color: var(--accent); }
+  .score-card .pts {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--text);
+  }
+  .score-card .pts.winning { color: var(--accent); }
+  .score-card .game-status {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 0.08em;
+    margin-top: 0.5rem;
+  }
+  .score-card .game-status.final { color: var(--text-faint); }
+
+  /* ── TEAM SECTIONS ── */
+  .teams-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 760px) { .teams-layout { grid-template-columns: 1fr; } }
+
+  .team-block {
+    border-left: 3px solid;
+    padding-left: 1.25rem;
+  }
+  .team-block .team-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .team-block h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
+    line-height: 1;
+  }
+  .team-block .record {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .team-block p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+  .team-block .read-more {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .team-block .read-more:hover { border-bottom-color: var(--accent); }
+
+  /* team color stops */
+  .t-yankees  { border-color: #003087; }  .t-yankees  .team-eyebrow, .t-yankees  h3 { color: #4a8af4; }
+  .t-mets     { border-color: #ff5910; }  .t-mets     .team-eyebrow, .t-mets     h3 { color: #ff7040; }
+  .t-knicks   { border-color: #f58426; }  .t-knicks   .team-eyebrow, .t-knicks   h3 { color: #f58426; }
+  .t-rangers  { border-color: #0038a8; }  .t-rangers  .team-eyebrow, .t-rangers  h3 { color: #4a80f0; }
+  .t-giants   { border-color: #0b2265; }  .t-giants   .team-eyebrow, .t-giants   h3 { color: #5580e0; }
+  .t-jets     { border-color: #125740; }  .t-jets     .team-eyebrow, .t-jets     h3 { color: #2da070; }
+  .t-liberty  { border-color: #6eceb2; }  .t-liberty  .team-eyebrow, .t-liberty  h3 { color: #6eceb2; }
+  .t-islanders{ border-color: #f47d30; }  .t-islanders .team-eyebrow, .t-islanders h3 { color: #f47d30; }
+
+  /* ── HIGHLIGHTS ── */
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 760px) { .highlights-grid { grid-template-columns: 1fr; } }
+
+  .hl-card {
+    background: var(--surface);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .hl-card:hover { background: var(--surface2); }
+  .hl-card.featured { grid-row: span 2; }
+  .hl-card .hl-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .hl-card h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+  .hl-card.featured h4 { font-size: 26px; }
+  .hl-card:not(.featured) h4 { font-size: 17px; }
+  .hl-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .hl-card .hl-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 0.06em;
+    margin-top: 1rem;
+  }
+
+  .tag-yankees   { background: rgba(0,48,135,0.3);  color: #4a8af4; }
+  .tag-knicks    { background: rgba(245,132,38,0.2); color: #f58426; }
+  .tag-rangers   { background: rgba(0,56,168,0.3);  color: #6090f8; }
+  .tag-giants    { background: rgba(11,34,101,0.3);  color: #7090e8; }
+  .tag-mets      { background: rgba(255,89,16,0.2);  color: #ff7848; }
+  .tag-jets      { background: rgba(18,87,64,0.3);   color: #2da070; }
+  .tag-islanders { background: rgba(244,125,48,0.2); color: #f47d30; }
+  .tag-liberty   { background: rgba(110,206,178,0.15); color: #6eceb2; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span>Sunday, April 5, 2026</span>
+    <span>New York Metro Sports</span>
+    <span>All Times ET</span>
+  </div>
+  <div class="masthead-title">
+    <h1>The Concrete Jungle</h1>
+    <p class="tagline">New York's Home for Sports Coverage</p>
+  </div>
+</header>
+<div class="masthead-accent"></div>
+
+<!-- SCORES TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <ul>
+    <li><a href="#scores" class="active">Scores</a></li>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#yankees">Yankees</a></li>
+    <li><a href="#mets">Mets</a></li>
+    <li><a href="#knicks">Knicks</a></li>
+    <li><a href="#rangers">Rangers</a></li>
+    <li><a href="#giants">Giants</a></li>
+    <li><a href="#jets">Jets</a></li>
+    <li><a href="#islanders">Islanders</a></li>
+    <li><a href="#liberty">Liberty</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+  <!-- SCORES -->
+  <section id="scores">
+    <div class="section-header">
+      <h2>Today's Scores</h2>
+      <span class="pill pill-live">● Live</span>
+    </div>
+    <div class="scores-grid" id="scores-grid"></div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights">
+    <div class="section-header">
+      <h2>Top Stories</h2>
+      <span class="pill pill-featured">Featured</span>
+    </div>
+    <div class="highlights-grid">
+
+      <div class="hl-card featured">
+        <span class="hl-tag tag-knicks">Knicks</span>
+        <h4>Brunson drops 41 as Knicks hold off Pacers in Madison Square Garden thriller</h4>
+        <p>Jalen Brunson scored 41 points, including a go-ahead floater with 18 seconds remaining, to lift the Knicks past the Indiana Pacers 114–111 in a pulsating Friday night clash at the Garden. The win moves New York into sole possession of third place in the Eastern Conference, putting the squad in prime position heading into the final weeks of the regular season.</p>
+        <p>OG Anunoby added 18 points and 8 rebounds while Josh Hart supplied the gritty defense that kept Pascal Siakam in check after a blazing third quarter.</p>
+        <div class="hl-meta">April 4, 2026 &nbsp;·&nbsp; 8 min read</div>
+      </div>
+
+      <div class="hl-card">
+        <span class="hl-tag tag-yankees">Yankees</span>
+        <h4>Cole sharp in Opening Day rout, 7–1 over Orioles</h4>
+        <p>Gerrit Cole struck out 10 across 7 dominant innings as the Yankees opened the season in commanding fashion.</p>
+        <div class="hl-meta">April 4, 2026 &nbsp;·&nbsp; 4 min read</div>
+      </div>
+
+      <div class="hl-card">
+        <span class="hl-tag tag-rangers">Rangers</span>
+        <h4>Trocheck's overtime winner puts Rangers in playoff pole position</h4>
+        <p>Vincent Trocheck buried a wrister 2:11 into overtime to lift the Blueshirts over the Devils.</p>
+        <div class="hl-meta">April 3, 2026 &nbsp;·&nbsp; 5 min read</div>
+      </div>
+
+      <div class="hl-card">
+        <span class="hl-tag tag-mets">Mets</span>
+        <h4>Megill sharp in spring tune-up, rotation looks promising for 2026</h4>
+        <p>Tyler Megill went five hitless innings in the final exhibition start, giving Mets fans plenty of reason for optimism.</p>
+        <div class="hl-meta">April 2, 2026 &nbsp;·&nbsp; 3 min read</div>
+      </div>
+
+      <div class="hl-card">
+        <span class="hl-tag tag-giants">Giants</span>
+        <h4>Giants land edge rusher in NFL Draft mock; board shapes up</h4>
+        <p>With the 3rd overall pick, mock drafts are increasingly landing the Giants a blue-chip pass rusher heading into April.</p>
+        <div class="hl-meta">April 3, 2026 &nbsp;·&nbsp; 6 min read</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TEAM SECTIONS -->
+  <section id="teams">
+    <div class="section-header">
+      <h2>Team Reports</h2>
+    </div>
+    <div class="teams-layout">
+
+      <div class="team-block t-yankees" id="yankees">
+        <div class="team-eyebrow">AL East</div>
+        <h3>New York Yankees</h3>
+        <div class="record">1–0 · .500 · Opened Season</div>
+        <p>Gerrit Cole delivered a vintage Opening Day performance, striking out 10 Orioles across seven innings in a convincing 7–1 victory at Yankee Stadium. Aaron Judge added a two-run blast in the fourth to set the tone.</p>
+        <p>The rotation depth will be tested through April with a brutal slate against division rivals, but the lineup is as dangerous as it's been in years.</p>
+        <a href="#" class="read-more">Full coverage →</a>
+      </div>
+
+      <div class="team-block t-mets" id="mets">
+        <div class="team-eyebrow">NL East</div>
+        <h3>New York Mets</h3>
+        <div class="record">0–0 · Season opens April 6</div>
+        <p>The Mets open their 2026 campaign Monday at home against the Phillies. All eyes are on Francisco Lindor after his monster spring, and the bullpen depth that has been quietly rebuilt over the offseason.</p>
+        <p>Manager Carlos Mendoza is cautiously optimistic after a 16–9 spring record. Expectations are high in Flushing.</p>
+        <a href="#" class="read-more">Full coverage →</a>
+      </div>
+
+      <div class="team-block t-knicks" id="knicks">
+        <div class="team-eyebrow">NBA Eastern Conference</div>
+        <h3>New York Knicks</h3>
+        <div class="record">48–29 · 3rd East · 5 games left</div>
+        <p>Jalen Brunson's heroics on Friday night kept the Knicks in the thick of the East's top-three race. The team has won 7 of their last 9 — the best stretch of the Thibs era — with the defense quietly returning to elite form.</p>
+        <p>First-round homecourt advantage is firmly in sight. The Garden faithful haven't been this loud since the '90s.</p>
+        <a href="#" class="read-more">Full coverage →</a>
+      </div>
+
+      <div class="team-block t-rangers" id="rangers">
+        <div class="team-eyebrow">NHL Metropolitan Division</div>
+        <h3>New York Rangers</h3>
+        <div class="record">50–22–6 · 1st Metro · 4 games left</div>
+        <p>The Blueshirts are rolling into the playoffs as the hottest team in the East. Igor Shesterkin has posted back-to-back shutouts, and the power play is clicking at 28% over the last 15 games.</p>
+        <p>The President's Trophy is within reach. For a team with a Stanley Cup in its sights, the regular season is merely prologue.</p>
+        <a href="#" class="read-more">Full coverage →</a>
+      </div>
+
+      <div class="team-block t-giants" id="giants">
+        <div class="team-eyebrow">NFL NFC East</div>
+        <h3>New York Giants</h3>
+        <div class="record">7–10 · 3rd NFC East · 2025 Season</div>
+        <p>The focus has shifted entirely to the April 24 NFL Draft where the Giants hold the 3rd overall pick. General Manager Joe Schoen has been tight-lipped, but edge rusher and cornerback remain the biggest needs going into 2026.</p>
+        <p>Quarterback Daniel Jones enters a critical contract year. This draft could reshape the franchise's next decade.</p>
+        <a href="#" class="read-more">Full coverage →</a>
+      </div>
+
+      <div class="team-block t-jets" id="jets">
+        <div class="team-eyebrow">NFL AFC East</div>
+        <h3>New York Jets</h3>
+        <div class="record">8–9 · 3rd AFC East · 2025 Season</div>
+        <p>The Jets head into the draft looking to fortify the offensive line around Aaron Rodgers, who enters his second full season with the team. The offseason has been quieter than expected — a sign of confidence in the current roster, or something more cautious?</p>
+        <p>New head coach Antonio Pierce has installed a more aggressive defensive scheme. The AFC East is winnable if the trenches come together.</p>
+        <a href="#" class="read-more">Full coverage →</a>
+      </div>
+
+      <div class="team-block t-islanders" id="islanders">
+        <div class="team-eyebrow">NHL Metropolitan Division</div>
+        <h3>New York Islanders</h3>
+        <div class="record">38–35–5 · Bubble · 4 games left</div>
+        <p>The Isles are fighting for their playoff lives. Bo Horvat has been their most reliable scorer down the stretch, but injuries to the blue line have cost the team dearly in crucial road games.</p>
+        <p>They need to run the table in their last four games and get help elsewhere. UBS Arena has been electric — the fans haven't given up.</p>
+        <a href="#" class="read-more">Full coverage →</a>
+      </div>
+
+      <div class="team-block t-liberty" id="liberty">
+        <div class="team-eyebrow">WNBA Eastern Conference</div>
+        <h3>New York Liberty</h3>
+        <div class="record">Preseason · Opens May 16</div>
+        <p>The defending champions open their title defense in May with championship expectations sky-high. Breanna Stewart and Sabrina Ionescu are both back, and new addition Alyssa Thomas gives the Liberty arguably the best frontcourt in WNBA history.</p>
+        <p>Season tickets sold out in 36 hours. The Barclays Center is ready for another run.</p>
+        <a href="#" class="read-more">Full coverage →</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">The Concrete Jungle</div>
+  <p>New York Metro Sports Coverage · All Rights Reserved · 2026</p>
+</footer>
+
+<script>
+  // ── Ticker Data ──
+  const scores = [
+    { a: 'Yankees', sa: 7, b: 'Orioles', sb: 1, status: 'Final' },
+    { a: 'Knicks', sa: 114, b: 'Pacers', sb: 111, status: 'Final' },
+    { a: 'Rangers', sa: 3, b: 'Devils', sb: 2, status: 'Final OT' },
+    { a: 'Islanders', sa: 2, b: 'Flyers', sb: 3, status: 'Final' },
+    { a: 'Red Bulls', sa: 1, b: 'NYCFC', sb: 1, status: 'HT' },
+    { a: 'Giants', sa: null, b: 'NFL Draft', sb: null, status: 'Apr 24' },
+    { a: 'Jets', sa: null, b: 'OTAs Begin', sb: null, status: 'May 5' },
+    { a: 'Mets', sa: null, b: 'Phillies', sb: null, status: 'Mon 1:10 PM' },
+    { a: 'Liberty', sa: null, b: 'Season Opens', sb: null, status: 'May 16' },
+  ];
+
+  const ticker = document.getElementById('ticker');
+  const buildItems = () => scores.map(s => {
+    const score = s.sa !== null ? `${s.sa}–${s.sb}` : '–';
+    return `<span class="ticker-item">
+      <span class="team-a">${s.a}</span>
+      <span class="score">${score}</span>
+      <span class="sep">${s.b}</span>
+      <span class="status">${s.status}</span>
+    </span>`;
+  }).join('');
+  ticker.innerHTML = buildItems() + buildItems(); // double for infinite scroll
+
+  // ── Scores Grid ──
+  const scoreCards = [
+    { sport: 'MLB · Opening Day', teamA: 'Yankees', ptA: 7, teamB: 'Baltimore Orioles', ptB: 1, status: 'Final', ny: 'a' },
+    { sport: 'MLB · Preview', teamA: 'New York Mets', ptA: null, teamB: 'Philadelphia Phillies', ptB: null, status: 'Mon · 1:10 PM', ny: 'a' },
+    { sport: 'NBA', teamA: 'Knicks', ptA: 114, teamB: 'Indiana Pacers', ptB: 111, status: 'Final', ny: 'a' },
+    { sport: 'NHL', teamA: 'Rangers', ptA: 3, teamB: 'New Jersey Devils', ptB: 2, status: 'Final OT', ny: 'a' },
+    { sport: 'NHL', teamA: 'New York Islanders', ptA: 2, teamB: 'Philadelphia Flyers', ptB: 3, status: 'Final', ny: 'a' },
+    { sport: 'MLS', teamA: 'Red Bulls', ptA: 1, teamB: 'NYCFC', ptB: 1, status: '● HT', ny: 'a' },
+  ];
+
+  const grid = document.getElementById('scores-grid');
+  grid.innerHTML = scoreCards.map(c => {
+    const aClass = c.ny === 'a' ? 'team-name ny' : 'team-name';
+    const aScore = c.ptA !== null ? c.ptA : '–';
+    const bScore = c.ptB !== null ? c.ptB : '–';
+    const aWin = c.ptA !== null && c.ptA > c.ptB;
+    const bWin = c.ptB !== null && c.ptB > c.ptA;
+    const statusClass = c.status.startsWith('Final') ? 'game-status final' : 'game-status';
+    return `<div class="score-card">
+      <div class="sport-label">${c.sport}</div>
+      <div class="matchup">
+        <div class="team-row">
+          <span class="${aClass}">${c.teamA}</span>
+          <span class="pts ${aWin ? 'winning' : ''}">${aScore}</span>
+        </div>
+        <div class="team-row">
+          <span class="team-name">${c.teamB}</span>
+          <span class="pts ${bWin ? 'winning' : ''}">${bScore}</span>
+        </div>
+      </div>
+      <div class="${statusClass}">${c.status}</div>
+    </div>`;
+  }).join('');
+
+  // ── Nav active on scroll ──
+  const navLinks = document.querySelectorAll('nav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
